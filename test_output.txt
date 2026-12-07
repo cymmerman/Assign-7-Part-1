@@ -1,0 +1,98 @@
+=== TEST: Sample input
+--- input: 85 92 78 96 89\n
+Enter five grades (0-100):
+
+Student Grade Report
+Average: 88.00
+Highest: 96
+Lowest: 78
+Letter Grade: B
+[exit code 0]
+
+=== TEST: Five zeros
+--- input: 0 0 0 0 0\n
+Enter five grades (0-100):
+
+Student Grade Report
+Average: 0.00
+Highest: 0
+Lowest: 0
+Letter Grade: F
+[exit code 0]
+
+=== TEST: Five hundreds
+--- input: 100 100 100 100 100\n
+Enter five grades (0-100):
+
+Student Grade Report
+Average: 100.00
+Highest: 100
+Lowest: 100
+Letter Grade: A
+[exit code 0]
+
+=== TEST: Boundary average exactly 90 (A)
+--- input: 90 90 90 90 90\n
+Enter five grades (0-100):
+
+Student Grade Report
+Average: 90.00
+Highest: 90
+Lowest: 90
+Letter Grade: A
+[exit code 0]
+
+=== TEST: Boundary average exactly 80 (B)
+--- input: 70 80 80 90 80\n
+Enter five grades (0-100):
+
+Student Grade Report
+Average: 80.00
+Highest: 90
+Lowest: 70
+Letter Grade: B
+[exit code 0]
+
+=== TEST: Negative grade, then valid retry
+--- input: 85 -5 78 96 89\n85 92 78 96 89\n
+Enter five grades (0-100):
+Invalid input: -5 is out of range (must be 0-100). Please try again:
+
+Student Grade Report
+Average: 88.00
+Highest: 96
+Lowest: 78
+Letter Grade: B
+[exit code 0]
+
+=== TEST: Grade above 100, then valid retry
+--- input: 85 101 78 96 89\n85 92 78 96 89\n
+Enter five grades (0-100):
+Invalid input: 101 is out of range (must be 0-100). Please try again:
+
+Student Grade Report
+Average: 88.00
+Highest: 96
+Lowest: 78
+Letter Grade: B
+[exit code 0]
+
+=== TEST: Nonnumeric input, then valid retry
+--- input: 85 abc 78 96 89\n85 92 78 96 89\n
+Enter five grades (0-100):
+Invalid input: "abc" is not a number. Please try again:
+
+Student Grade Report
+Average: 88.00
+Highest: 96
+Lowest: 78
+Letter Grade: B
+[exit code 0]
+
+=== TEST: Wrong number of grades, then EOF (clean exit)
+--- input: 85 92 78\n
+Enter five grades (0-100):
+Invalid input: expected 5 grades, got 3. Please try again:
+Error: no input received
+[exit code 1]
+
